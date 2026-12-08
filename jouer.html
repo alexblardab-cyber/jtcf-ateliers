@@ -159,14 +159,17 @@ function demanderNom() {
       const tous = dejaLa.val();
       id = Object.keys(tous).find(k => (tous[k].nom || '').toLowerCase() === nom.toLowerCase()) || null;
     }
-    if (!id) {
-      id = 'j' + Math.random().toString(36).slice(2, 9);
-      await set(ref(db, 'ateliers/parties/' + code + '/joueurs/' + id), { nom, av: avatar, score: 0 });
-    }
+    // On se déclare AVANT d'écrire : l'écriture redéclenche aussitôt l'écoute de
+    // la partie, qui sinon nous croit encore inconnu et réaffiche le formulaire.
+    const nouveau = !id;
+    if (nouveau) id = 'j' + Math.random().toString(36).slice(2, 9);
     moi = { id, nom, av: avatar };
     localStorage.setItem(CLE, JSON.stringify(moi));
+    if (nouveau) await set(ref(db, 'ateliers/parties/' + code + '/joueurs/' + id), { nom, av: avatar, score: 0 });
     afficherMoi();
+    dessiner();
     } catch (e) {
+      moi = null; localStorage.removeItem(CLE);
       btn.disabled = false;
       const box = document.getElementById('errNom') || btn.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'errNom', className: 'erreur' }));
       box.textContent = 'Inscription impossible : ' + (e && (e.code || e.message) || e);
