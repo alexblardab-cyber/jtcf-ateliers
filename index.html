@@ -2,10 +2,47 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=animer.html">
-<title>JTCF — Ateliers</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JTCF — Ateliers et jeux</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  :root { --or:#C9A227; --or-clair:#e8c65a; }
+  body { font-family:'Segoe UI',sans-serif; background:linear-gradient(160deg,#1c2a34,#3d5a6e); color:#fff;
+         min-height:100vh; display:flex; flex-direction:column; }
+  header { padding:14px 24px; background:rgba(0,0,0,.25); }
+  .marque { font-size:14px; font-weight:800; color:var(--or); letter-spacing:2px; }
+  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:34px; padding:30px 20px; text-align:center; }
+  h1 { font-size:34px; font-weight:800; }
+  .sous { font-size:17px; opacity:.8; margin-top:6px; }
+  .choix { display:grid; grid-template-columns:1fr 1fr; gap:26px; width:100%; max-width:900px; }
+  a.grand { display:flex; flex-direction:column; align-items:center; gap:12px; text-decoration:none; color:#fff;
+            background:rgba(0,0,0,.28); border:3px solid rgba(255,255,255,.12); border-radius:24px; padding:40px 24px;
+            transition:transform .15s, border-color .15s, background .15s; }
+  a.grand:hover, a.grand:focus { transform:translateY(-4px); border-color:var(--or); background:rgba(201,162,39,.14); outline:none; }
+  a.grand .ic { font-size:84px; line-height:1; }
+  a.grand .t { font-size:30px; font-weight:900; color:var(--or-clair); }
+  a.grand .d { font-size:16px; opacity:.85; line-height:1.5; }
+  .petits { font-size:15px; opacity:.85; }
+  .petits a { color:var(--or-clair); font-weight:700; margin:0 8px; }
+  @media (max-width:640px) { .choix { grid-template-columns:1fr; } }
+</style>
 </head>
 <body>
-<p><a href="animer.html">Animer un atelier</a> · <a href="jouer.html">Rejoindre une partie</a></p>
+<header><div class="marque">★ JTCF — ATELIERS ET JEUX</div></header>
+<main>
+  <div><h1>Que lance-t-on aujourd'hui ?</h1><div class="sous">Les participants rejoignent avec leur téléphone, grâce au code affiché à l'écran.</div></div>
+  <div class="choix">
+    <a class="grand" href="animer.html">
+      <span class="ic">🎓</span><span class="t">Ateliers</span>
+      <span class="d">Les quiz animés : règles de vie, arnaques en ligne, harcèlement, posture professionnelle, stress… et le grand quiz de fin d'année.</span>
+    </a>
+    <a class="grand" href="enquete.html">
+      <span class="ic">🕵️</span><span class="t">Jeux</span>
+      <span class="d">Les enquêtes par équipes : indices secrets sur les téléphones, on discute, on échange, on accuse !</span>
+    </a>
+  </div>
+  <div class="petits"><a href="apercu.html">📋 Relire les questions des ateliers</a> · <a href="jouer.html">📱 Rejoindre une partie</a></div>
+</main>
+<script src="pied.js"></script>
 </body>
 </html>

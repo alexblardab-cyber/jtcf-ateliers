@@ -194,7 +194,7 @@ function choisir() {
       JTCF_ENQUETES[id].icone + '  ' + JTCF_ENQUETES[id].titre + '</option>').join('') + '</select>' +
     '<select id="nb">' + [2, 3, 4, 5].map(n => '<option value="' + n + '"' + (n === 4 ? ' selected' : '') + '>' + n + ' équipes</option>').join('') + '</select></div>' +
     '<div class="sous">Environ 45 minutes. Les participants rejoignent avec un code à six chiffres, puis l\'écran forme les équipes.<br>' +
-    'Pense à projeter cet écran avant de lancer.<br><a href="animer.html" style="color:var(--or);font-weight:700;">↩ Revenir aux quiz</a></div>';
+    'Pense à projeter cet écran avant de lancer.<br><a href="index.html" style="color:var(--or);font-weight:700;">🏠 Accueil</a></div>';
   boutons([{ texte: 'OUVRIR L\'ENQUÊTE', faire: () => ouvrir(document.getElementById('choix').value, +document.getElementById('nb').value) }]);
 }
 
