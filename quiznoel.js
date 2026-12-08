@@ -2,7 +2,7 @@
    JTCF — ATELIER · LE GRAND QUIZ DE FIN D'ANNÉE
    --------------------------------------------------------------------------
    Quiz de culture générale humoristique pour la dernière semaine de
-   formation. Cinq manches, cinq catégories.
+   formation. Six manches, six catégories.
    ========================================================================== */
 
 (function () {
@@ -450,69 +450,69 @@
         bonne:0,
         verdict:'Le sapin de Noël !',
         explication:'Qu\'il soit vrai ou en plastique, il reste la star de décembre.' },
-      /* ── MANCHE 6 · SPORTS ET LOISIRS ────────────────────────────────── */
+      /* ── MANCHE 6 · SPORT… VERSION CANAPÉ ────────────────────────────── */
       { manche:6, type:'choix', emoji:'🏃', secondes:20,
         enonce:'Quel est le surnom du Grand Raid de La Réunion ?',
-        reponses:['La Course des Braves', 'La Diagonale des Fous', 'Le Marathon des Volcans', 'La Traversée Péi'],
+        reponses:['La Course des Braves', 'La Diagonale des Fous', 'La Balade du Dimanche', 'Le Raid des Paresseux'],
         bonne:1,
         verdict:'La Diagonale des Fous !',
         explication:'Plus de 160 km à travers l\'île, avec des milliers de mètres de dénivelé. Il faut être un peu fou, effectivement.' },
 
       { manche:6, type:'choix', emoji:'⚽', secondes:20,
-        enonce:'Combien de joueurs par équipe sont sur le terrain au football ?',
-        reponses:['9', '10', '11', '12'],
-        bonne:2,
-        verdict:'Onze !',
-        explication:'Dix joueurs de champ et un gardien. Le douzième, c\'est le public.' },
+        enonce:'À la fin d\'un match de foot, que font souvent les joueurs avec leurs adversaires ?',
+        reponses:['Ils échangent leurs maillots', 'Ils échangent leurs chaussures', 'Ils s\'offrent un samoussa', 'Ils font la sieste sur la pelouse'],
+        bonne:0,
+        verdict:'Ils échangent leurs maillots !',
+        explication:'Un beau geste de respect. Les chaussures, on évite : après 90 minutes, personne n\'en veut.' },
 
       { manche:6, type:'choix', emoji:'🏉', secondes:20,
-        enonce:'Combien de points rapporte un essai au rugby à XV ?',
-        reponses:['3', '5', '6', '7'],
+        enonce:'Quelle est la forme d\'un ballon de rugby ?',
+        reponses:['Rond', 'Ovale', 'Carré', 'En forme de bouchon'],
         bonne:1,
-        verdict:'Cinq points !',
-        explication:'Et la transformation peut en ajouter deux de plus.' },
+        verdict:'Ovale !',
+        explication:'C\'est pour ça qu\'il rebondit n\'importe comment. Comme nos plans du vendredi soir.' },
 
-      { manche:6, type:'choix', emoji:'🚴', secondes:20,
-        enonce:'De quelle couleur est le maillot du leader du Tour de France ?',
-        reponses:['Vert', 'Jaune', 'Rouge', 'À pois'],
+      { manche:6, type:'choix', emoji:'⏱️', secondes:20,
+        enonce:'Combien de temps dure un match de football, sans les arrêts de jeu ?',
+        reponses:['45 minutes', '90 minutes', '3 heures', 'Jusqu\'à ce que maman appelle pour manger'],
         bonne:1,
-        verdict:'Jaune !',
-        explication:'Le vert récompense le meilleur sprinteur, et le maillot à pois le meilleur grimpeur.' },
+        verdict:'90 minutes !',
+        explication:'Deux mi-temps de 45 minutes. Mais on sait tous que c\'est maman qui siffle la vraie fin du match.' },
 
-      { manche:6, type:'choix', emoji:'⭕', secondes:20,
-        enonce:'Combien d\'anneaux compte le drapeau olympique ?',
-        reponses:['4', '5', '6', '7'],
+      { manche:6, type:'choix', emoji:'🎳', secondes:20,
+        enonce:'Au bowling, comment appelle-t-on le fait de faire tomber toutes les quilles du premier coup ?',
+        reponses:['Un strike', 'Un boum', 'Un bingo', 'Une catastrophe pour les quilles'],
+        bonne:0,
+        verdict:'Un strike !',
+        explication:'Et si on les fait tomber en deux lancers, c\'est un « spare ». Pour les quilles, c\'est une très mauvaise journée dans les deux cas.' },
+
+      { manche:6, type:'choix', emoji:'⚪', secondes:20,
+        enonce:'À la pétanque, comment s\'appelle la petite boule qu\'on essaie d\'approcher ?',
+        reponses:['Le poussin', 'Le cochonnet', 'La bichique', 'Le petit chef'],
         bonne:1,
-        verdict:'Cinq !',
-        explication:'Ils représentent l\'union des continents. Paris a accueilli les Jeux en 2024.' },
+        verdict:'Le cochonnet !',
+        explication:'On l\'appelle aussi « le bouchon » ou « le petit ». Les bichiques, elles, on les garde pour le cari.' },
 
-      { manche:6, type:'choix', emoji:'🏀', secondes:20,
-        enonce:'Au basket, combien vaut un panier marqué loin derrière la ligne en arc de cercle ?',
-        reponses:['1 point', '2 points', '3 points', '4 points'],
-        bonne:2,
-        verdict:'Trois points !',
-        explication:'Plus on tire de loin, plus ça rapporte. Comme pour répondre vite à ce quiz.' },
-
-      { manche:6, type:'choix', emoji:'♞', secondes:20,
-        enonce:'Aux échecs, quelle pièce se déplace en forme de L ?',
-        reponses:['Le fou', 'La tour', 'Le cavalier', 'La reine'],
-        bonne:2,
-        verdict:'Le cavalier !',
-        explication:'C\'est la seule pièce qui peut sauter par-dessus les autres.' },
+      { manche:6, type:'choix', emoji:'🙈', secondes:20,
+        enonce:'Au jeu « 1, 2, 3, soleil », que faut-il faire quand le meneur se retourne ?',
+        reponses:['Danser le séga', 'Ne plus bouger du tout', 'Crier « Soleil ! »', 'Courir se cacher'],
+        bonne:1,
+        verdict:'Ne plus bouger du tout !',
+        explication:'Le moindre mouvement et c\'est retour au départ. Entraînement idéal pour les réunions qui durent.' },
 
       { manche:6, type:'choix', emoji:'🌊', secondes:20,
         enonce:'Quel sport a rendu célèbre la vague de Saint-Leu ?',
-        reponses:['La voile', 'Le surf', 'La plongée', 'Le kayak'],
+        reponses:['La voile', 'Le surf', 'Le pédalo', 'La sieste sur le sable'],
         bonne:1,
         verdict:'Le surf !',
-        explication:'Sa gauche est réputée bien au-delà de l\'île et a accueilli des compétitions internationales.' },
+        explication:'Sa gauche est réputée bien au-delà de l\'île et a accueilli des compétitions internationales. La sieste, elle, reste un sport très pratiqué.' },
 
-      { manche:6, type:'choix', emoji:'🎾', secondes:20,
-        enonce:'Au tennis, comment dit-on quand le score est de zéro ?',
-        reponses:['Rien', 'Zéro pointé', 'Love', 'Vide'],
-        bonne:2,
-        verdict:'« Love » !',
-        explication:'Le mot vient de l\'anglais. Perdre avec amour, c\'est toujours ça.' }
+      { manche:6, type:'choix', emoji:'🌕', secondes:20,
+        enonce:'Quel sport un astronaute a-t-il pratiqué sur la Lune en 1971 ?',
+        reponses:['Le football', 'Le golf', 'La pétanque', 'Le saut en hauteur'],
+        bonne:1,
+        verdict:'Le golf !',
+        explication:'Alan Shepard a frappé deux balles de golf sur la Lune. Elles y sont toujours : personne n\'est allé les chercher.' }
     ],
 
     /* L'écran de fin projeté après le podium */
@@ -535,7 +535,7 @@
     3: { titre: 'Noël autour du monde',    sous: 'Les traditions les plus surprenantes de la planète.' },
     4: { titre: 'Le bureau en folie',      sous: 'La vie de bureau… version humour.' },
     5: { titre: 'Qui suis-je ?',           sous: 'Trois indices pour deviner.<br>Plus vous trouvez tôt, plus ça rapporte.' },
-    6: { titre: 'Sports et loisirs',       sous: 'La dernière ligne droite avant le podium !' }
+    6: { titre: 'Le sport… version canapé', sous: 'Pas besoin d\'être sportif : le canapé suffit !<br>Dernière ligne droite avant le podium.' }
   }
 
   );
