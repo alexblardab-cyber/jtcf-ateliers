@@ -46,7 +46,8 @@
     'quizharc.js',    // 🛡️  Reconnaître le harcèlement
     'quizconf.js',    // ⚡  Gérer un désaccord
     'quizpost.js',    // 👔  La posture professionnelle
-    'quizstre.js'     // 🌬️  Le stress, mode d'emploi
+    'quizstre.js',    // 🌬️  Le stress, mode d'emploi
+    'quiznoel.js'     // 🎄  Le Grand Quiz de Fin d'Année
   ];
 
   /* ---- Rien à modifier en dessous --------------------------------------- */
