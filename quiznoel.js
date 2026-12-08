@@ -379,6 +379,34 @@
         verdict:'Une colle super forte !',
         explication:'Le chercheur a obtenu… une colle qui colle à peine. Raté total, devenu des années plus tard un succès mondial. Comme quoi, une erreur peut finir sur tous les bureaux.' },
 
+      { manche:4, type:'choix', emoji:'🔇', secondes:20,
+        enonce:'En visio, vous parlez depuis deux minutes… micro coupé. Quelle phrase allez-vous entendre ?',
+        reponses:['« Tu es en muet ! »', '« Quelle belle voix ! »', '« Merci pour ce silence »', '« Tu peux répéter en créole ? »'],
+        bonne:0,
+        verdict:'« Tu es en muet ! »',
+        explication:'La phrase la plus prononcée en visio depuis 2020. Juste devant « On m\'entend, là ? ».' },
+
+      { manche:4, type:'choix', emoji:'📧', secondes:20,
+        enonce:'Dans un mail, que veut dire « CC » ?',
+        reponses:['Coucou collègue', 'Copie carbone', 'Café crème', 'Ça commence…'],
+        bonne:1,
+        verdict:'Copie carbone !',
+        explication:'Un souvenir de l\'époque du papier carbone. On met en copie les personnes à informer… pas toute l\'entreprise, merci.' },
+
+      { manche:4, type:'choix', emoji:'🧠', secondes:25,
+        enonce:'D\'après des chercheurs, combien de temps faut-il en moyenne pour se remettre vraiment au travail après avoir été interrompu ?',
+        reponses:['30 secondes', '2 minutes', 'Environ 23 minutes', 'Trois jours'],
+        bonne:2,
+        verdict:'Environ 23 minutes !',
+        explication:'Une étude américaine l\'a mesuré. Donc le collègue qui passe « juste pour une petite question », il vous coûte une demi-heure.' },
+
+      { manche:4, type:'choix', emoji:'🕖', secondes:20,
+        enonce:'Vendredi, 18 h 59, un collègue vous répond juste « Bien reçu 👍 ». Que veut-il vraiment dire ?',
+        reponses:['« Je m\'en occupe tout de suite »', '« J\'en parlerai lundi »', '« Je t\'adore »', '« Je suis déjà en week-end »'],
+        bonne:1,
+        verdict:'« J\'en parlerai lundi » !',
+        explication:'Traduction officielle du pouce levé du vendredi soir. Et lundi, c\'est vous qui relancez.' },
+
       /* ── MANCHE 5 · QUI SUIS-JE ? ────────────────────────────────────── */
       { manche:5, type:'mystere', emoji:'🔍',
         enonce:'Qui suis-je ?',
