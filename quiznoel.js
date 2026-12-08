@@ -2,7 +2,7 @@
    JTCF — ATELIER · LE GRAND QUIZ DE FIN D'ANNÉE
    --------------------------------------------------------------------------
    Quiz de culture générale humoristique pour la dernière semaine de
-   formation. Six manches, six catégories.
+   formation. Cinq manches, cinq catégories.
    ========================================================================== */
 
 (function () {
@@ -89,6 +89,20 @@
         verdict:'Vrai !',
         explication:'Des études ont mesuré un rythme cardiaque plus calme quand elles sont avec une compagne préférée. Comme nous en binôme.' },
 
+      { manche:1, type:'vf', emoji:'🦄',
+        enonce:'L\'animal national officiel de l\'Écosse est la licorne.',
+        reponses:VF, bonne:0,
+        debat:'Qui pense que c\'est une blague ?',
+        verdict:'Vrai, aussi absurde que ça paraisse !',
+        explication:'La licorne figure sur les armoiries écossaises depuis des siècles. Avantage : elle ne coûte rien en croquettes.' },
+
+      { manche:1, type:'vf', emoji:'🧊',
+        enonce:'Le wombat, un petit animal d\'Australie, fait des crottes en forme de cube.',
+        reponses:VF, bonne:0,
+        debat:'Qui veut voir une photo ? (Non.)',
+        verdict:'Vrai ! Des petits cubes bien rangés.',
+        explication:'Grâce à la forme de son intestin, ses crottes ne roulent pas. Il s\'en sert pour marquer son territoire, posées sur des cailloux.' },
+
       /* ── MANCHE 2 · LA RÉUNION LÉ LA ! ───────────────────────────────── */
       { manche:2, type:'choix', emoji:'⛰️', secondes:25,
         enonce:'Quel est le point culminant de La Réunion ?',
@@ -160,6 +174,20 @@
         verdict:'Le paille-en-queue !',
         explication:'On le reconnaît à ses deux longues plumes de queue. On le voit planer près des falaises et des ravines.' },
 
+      { manche:2, type:'choix', emoji:'🗣️', secondes:20,
+        enonce:'À La Réunion, quelqu\'un vous dit « Mi sa vien ». Que va-t-il faire ?',
+        reponses:['Il va venir', 'Il vous vend du vin', 'Il est fâché', 'Il a perdu son chien'],
+        bonne:0,
+        verdict:'Il va venir !',
+        explication:'« Mi sa vien » veut dire « je vais venir ». Il n\'a juste pas précisé quand…' },
+
+      { manche:2, type:'choix', emoji:'🦎', secondes:20,
+        enonce:'À La Réunion, quel animal surnomme-t-on « l\'endormi » ?',
+        reponses:['Le chat de la voisine', 'Le caméléon', 'Le tangue', 'Le collègue le lundi matin'],
+        bonne:1,
+        verdict:'Le caméléon !',
+        explication:'Il avance si lentement qu\'on le croirait endormi. Le collègue du lundi matin, lui, n\'a pas encore de surnom officiel.' },
+
       /* ── MANCHE 3 · NOËL AUTOUR DU MONDE ─────────────────────────────── */
       { manche:3, type:'choix', emoji:'🍗', secondes:25,
         enonce:'Dans quel pays beaucoup de familles commandent du poulet frit dans un fast-food pour Noël ?',
@@ -230,6 +258,20 @@
         bonne:2,
         verdict:'L\'été, comme chez nous !',
         explication:'Barbecue et plage au menu. Le Père Noël y est parfois représenté en short, sur une planche de surf.' },
+
+      { manche:3, type:'choix', emoji:'🪵', secondes:25,
+        enonce:'En Catalogne, que tapent les enfants avec un bâton à Noël pour qu\'il « fasse caca » des cadeaux ?',
+        reponses:['Un âne en peluche', 'Une bûche avec un visage', 'Le sapin', 'Le tonton'],
+        bonne:1,
+        verdict:'Une bûche avec un visage !',
+        explication:'Elle s\'appelle le « Caga Tió ». On la nourrit pendant des jours, puis on la tape en chantant… et elle « fait » des bonbons. Oui, vraiment.' },
+
+      { manche:3, type:'choix', emoji:'🕸️', secondes:25,
+        enonce:'En Ukraine, quelle décoration surprenante accroche-t-on souvent dans le sapin ?',
+        reponses:['Des chaussettes sales', 'Des toiles d\'araignée', 'Des piments', 'Des factures impayées'],
+        bonne:1,
+        verdict:'Des toiles d\'araignée !',
+        explication:'Une légende raconte qu\'une araignée a décoré le sapin d\'une famille pauvre. Ses toiles se sont changées en or et en argent au matin de Noël.' },
 
       /* ── MANCHE 4 · LE BUREAU EN FOLIE ───────────────────────────────── */
       { manche:4, type:'choix', emoji:'🔑', secondes:25,
@@ -329,6 +371,13 @@
         debat:'Partir avant la fin, c\'est impoli ?',
         verdict:'Prévenir et demander le compte-rendu.',
         explication:'C\'est honnête, ça respecte vos engagements, et vous ne perdez pas l\'information.' },
+
+      { manche:4, type:'choix', emoji:'🗒️', secondes:25,
+        enonce:'Le Post-it est né d\'une erreur. Que cherchait-on à fabriquer au départ ?',
+        reponses:['Une colle super forte', 'Un chewing-gum', 'Du papier peint', 'Un pansement'],
+        bonne:0,
+        verdict:'Une colle super forte !',
+        explication:'Le chercheur a obtenu… une colle qui colle à peine. Raté total, devenu des années plus tard un succès mondial. Comme quoi, une erreur peut finir sur tous les bureaux.' },
 
       /* ── MANCHE 5 · QUI SUIS-JE ? ────────────────────────────────────── */
       { manche:5, type:'mystere', emoji:'🔍',
@@ -450,69 +499,29 @@
         bonne:0,
         verdict:'Le sapin de Noël !',
         explication:'Qu\'il soit vrai ou en plastique, il reste la star de décembre.' },
-      /* ── MANCHE 6 · SPORT… VERSION CANAPÉ ────────────────────────────── */
-      { manche:6, type:'choix', emoji:'🏃', secondes:20,
-        enonce:'Quel est le surnom du Grand Raid de La Réunion ?',
-        reponses:['La Course des Braves', 'La Diagonale des Fous', 'La Balade du Dimanche', 'Le Raid des Paresseux'],
-        bonne:1,
-        verdict:'La Diagonale des Fous !',
-        explication:'Plus de 160 km à travers l\'île, avec des milliers de mètres de dénivelé. Il faut être un peu fou, effectivement.' },
-
-      { manche:6, type:'choix', emoji:'⚽', secondes:20,
-        enonce:'À la fin d\'un match de foot, que font souvent les joueurs avec leurs adversaires ?',
-        reponses:['Ils échangent leurs maillots', 'Ils échangent leurs chaussures', 'Ils s\'offrent un samoussa', 'Ils font la sieste sur la pelouse'],
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'Je pars à deux dans la machine à laver.',
+          'J\'en ressors toute seule.',
+          'Personne n\'a jamais su où était passée ma jumelle.'
+        ],
+        reponses:['Une chaussette', 'Un slip', 'Une petite cuillère', 'Un parapluie'],
         bonne:0,
-        verdict:'Ils échangent leurs maillots !',
-        explication:'Un beau geste de respect. Les chaussures, on évite : après 90 minutes, personne n\'en veut.' },
+        verdict:'La chaussette !',
+        explication:'Le plus grand mystère de l\'humanité. Quelque part, il existe un pays rempli de chaussettes seules.' },
 
-      { manche:6, type:'choix', emoji:'🏉', secondes:20,
-        enonce:'Quelle est la forme d\'un ballon de rugby ?',
-        reponses:['Rond', 'Ovale', 'Carré', 'En forme de bouchon'],
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'Je sonne tous les matins et tout le monde veut me faire taire.',
+          'On me repousse de cinq minutes… puis encore cinq.',
+          'Aujourd\'hui, je vis souvent dans votre téléphone.'
+        ],
+        reponses:['Le coq', 'Le réveil', 'Le patron', 'La voisine'],
         bonne:1,
-        verdict:'Ovale !',
-        explication:'C\'est pour ça qu\'il rebondit n\'importe comment. Comme nos plans du vendredi soir.' },
-
-      { manche:6, type:'choix', emoji:'⏱️', secondes:20,
-        enonce:'Combien de temps dure un match de football, sans les arrêts de jeu ?',
-        reponses:['45 minutes', '90 minutes', '3 heures', 'Jusqu\'à ce que maman appelle pour manger'],
-        bonne:1,
-        verdict:'90 minutes !',
-        explication:'Deux mi-temps de 45 minutes. Mais on sait tous que c\'est maman qui siffle la vraie fin du match.' },
-
-      { manche:6, type:'choix', emoji:'🎳', secondes:20,
-        enonce:'Au bowling, comment appelle-t-on le fait de faire tomber toutes les quilles du premier coup ?',
-        reponses:['Un strike', 'Un boum', 'Un bingo', 'Une catastrophe pour les quilles'],
-        bonne:0,
-        verdict:'Un strike !',
-        explication:'Et si on les fait tomber en deux lancers, c\'est un « spare ». Pour les quilles, c\'est une très mauvaise journée dans les deux cas.' },
-
-      { manche:6, type:'choix', emoji:'⚪', secondes:20,
-        enonce:'À la pétanque, comment s\'appelle la petite boule qu\'on essaie d\'approcher ?',
-        reponses:['Le poussin', 'Le cochonnet', 'La bichique', 'Le petit chef'],
-        bonne:1,
-        verdict:'Le cochonnet !',
-        explication:'On l\'appelle aussi « le bouchon » ou « le petit ». Les bichiques, elles, on les garde pour le cari.' },
-
-      { manche:6, type:'choix', emoji:'🙈', secondes:20,
-        enonce:'Au jeu « 1, 2, 3, soleil », que faut-il faire quand le meneur se retourne ?',
-        reponses:['Danser le séga', 'Ne plus bouger du tout', 'Crier « Soleil ! »', 'Courir se cacher'],
-        bonne:1,
-        verdict:'Ne plus bouger du tout !',
-        explication:'Le moindre mouvement et c\'est retour au départ. Entraînement idéal pour les réunions qui durent.' },
-
-      { manche:6, type:'choix', emoji:'🌊', secondes:20,
-        enonce:'Quel sport a rendu célèbre la vague de Saint-Leu ?',
-        reponses:['La voile', 'Le surf', 'Le pédalo', 'La sieste sur le sable'],
-        bonne:1,
-        verdict:'Le surf !',
-        explication:'Sa gauche est réputée bien au-delà de l\'île et a accueilli des compétitions internationales. La sieste, elle, reste un sport très pratiqué.' },
-
-      { manche:6, type:'choix', emoji:'🌕', secondes:20,
-        enonce:'Quel sport un astronaute a-t-il pratiqué sur la Lune en 1971 ?',
-        reponses:['Le football', 'Le golf', 'La pétanque', 'Le saut en hauteur'],
-        bonne:1,
-        verdict:'Le golf !',
-        explication:'Alan Shepard a frappé deux balles de golf sur la Lune. Elles y sont toujours : personne n\'est allé les chercher.' }
+        verdict:'Le réveil !',
+        explication:'Le seul objet qu\'on insulte tous les matins… et qu\'on remet en marche tous les soirs.' }
     ],
 
     /* L'écran de fin projeté après le podium */
@@ -530,12 +539,11 @@
   ,
   /* ---- Ses manches ----------------------------------------------------- */
   {
-    1: { titre: 'Incroyable mais vrai ?', sous: 'Dix affirmations étonnantes.<br>Vrai… ou faux ?' },
+    1: { titre: 'Incroyable mais vrai ?', sous: 'Douze affirmations étonnantes.<br>Vrai… ou faux ?' },
     2: { titre: 'La Réunion lé la !',      sous: 'Êtes-vous vraiment incollables sur notre île ?' },
     3: { titre: 'Noël autour du monde',    sous: 'Les traditions les plus surprenantes de la planète.' },
     4: { titre: 'Le bureau en folie',      sous: 'La vie de bureau… version humour.' },
-    5: { titre: 'Qui suis-je ?',           sous: 'Trois indices pour deviner.<br>Plus vous trouvez tôt, plus ça rapporte.' },
-    6: { titre: 'Le sport… version canapé', sous: 'Pas besoin d\'être sportif : le canapé suffit !<br>Dernière ligne droite avant le podium.' }
+    5: { titre: 'Qui suis-je ?',           sous: 'Trois indices pour deviner.<br>Plus vous trouvez tôt, plus ça rapporte.' + '<br>Dernière manche avant le podium !' },
   }
 
   );
