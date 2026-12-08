@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JTCF — Aperçu des questions</title>
+<style>
+  :root { --or:#C9A227; --or-fonce:#7A5C00; --bleu-fonce:#2a3f4e; --bleu:#3d5a6e; --v:#38a169; --r:#e53e3e; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Segoe UI',Arial,sans-serif; background:#f3f5f7; color:#1f2d36; }
+  header { background:linear-gradient(160deg,#22333f,#3d5a6e); color:#fff; padding:16px 22px; position:sticky; top:0; z-index:5;
+           display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; }
+  .marque { font-size:13px; font-weight:800; color:var(--or); letter-spacing:2px; }
+  h1 { margin:0; font-size:20px; flex:1 1 auto; }
+  select, button { font-family:inherit; font-size:15px; border-radius:10px; padding:9px 12px; border:none; }
+  select { background:#fff; color:#1f2d36; max-width:100%; }
+  button { background:var(--or); color:#22333f; font-weight:800; cursor:pointer; }
+  button.sec { background:rgba(255,255,255,.15); color:#fff; }
+  main { max-width:960px; margin:0 auto; padding:18px 16px 40px; }
+  .resume { color:#4a5a66; margin:0 0 14px; font-size:15px; }
+  .manche { margin:28px 0 12px; padding:12px 16px; background:var(--bleu-fonce); color:#fff; border-radius:12px; }
+  .manche h2 { margin:0; font-size:18px; }
+  .manche h2 span { color:var(--or); }
+  .manche .sous { font-size:14px; opacity:.85; margin-top:3px; }
+  .q { background:#fff; border-radius:12px; padding:14px 16px; margin:10px 0; box-shadow:0 1px 3px rgba(0,0,0,.08);
+       border-left:5px solid var(--or); break-inside:avoid; }
+  .q .tete { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; font-size:13px; color:#5a6a76; margin-bottom:4px; }
+  .q .num { font-weight:800; color:var(--or-fonce); font-size:14px; }
+  .badge { background:#e8eef2; border-radius:20px; padding:2px 9px; font-weight:700; }
+  .q .enonce { font-size:17px; font-weight:700; margin:4px 0 8px; }
+  .q .emoji { font-size:22px; margin-right:6px; }
+  ol.indices { margin:4px 0 8px; padding-left:22px; }
+  ol.indices li { margin:2px 0; }
+  ul.rep { list-style:none; margin:6px 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  ul.rep li { background:#f1f3f5; border-radius:8px; padding:7px 10px; font-size:15px; }
+  ul.rep li.bonne { background:#e3f4ea; outline:2px solid var(--v); font-weight:700; }
+  ul.rep li .pts { float:right; font-size:13px; color:#5a6a76; }
+  .reponse { margin-top:8px; font-size:15px; }
+  .reponse b { color:var(--v); }
+  .debat { margin-top:6px; font-size:14px; color:#5a6a76; font-style:italic; }
+  .regle { margin-top:6px; font-size:14px; color:var(--bleu); }
+  body.cache ul.rep li.bonne { background:#f1f3f5; outline:none; font-weight:normal; }
+  body.cache .reponse, body.cache .pts, body.cache .ok { display:none; }
+  @media (max-width:600px) { ul.rep { grid-template-columns:1fr; } }
+  @media print {
+    header { position:static; background:none; color:#000; padding:0 0 8px; border-bottom:2px solid var(--bleu-fonce); }
+    header select, header button { display:none; }
+    .marque { color:var(--or-fonce); }
+    body { background:#fff; }
+    .q { box-shadow:none; border:1px solid #ccc; border-left:5px solid var(--or); }
+    .manche { background:none; color:var(--bleu-fonce); border:2px solid var(--bleu-fonce); }
+    .manche h2 span { color:var(--or-fonce); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="marque">★ JTCF — ATELIERS</div>
+    <h1 id="titre">Aperçu des questions</h1>
+  </div>
+  <select id="choix" aria-label="Choisir l'atelier"></select>
+  <button class="sec" id="cacher" type="button">🙈 Cacher les réponses</button>
+  <button id="imprimer" type="button">🖨️ Imprimer</button>
+</header>
+<main id="contenu"><p class="resume">Chargement…</p></main>
+
+<script src="quiz.js"></script>
+<script>
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/&lt;br&gt;/g,'<br>');
+  }
+  var TYPES = { vf:'Vrai ou faux', choix:'Choix multiple', mystere:'Devinette à indices' };
+
+  function afficher(id) {
+    var quiz = JTCF_QUIZ.get(id);
+    if (!quiz) return;
+    history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+    document.getElementById('titre').textContent = quiz.icone + ' ' + quiz.titre;
+    document.title = 'Aperçu — ' + quiz.titre;
+    var h = '<p class="resume">' + quiz.questions.length + ' questions. Rien n\'est lancé ici : cette page sert seulement à relire.</p>';
+    var mancheEnCours = null;
+    quiz.questions.forEach(function (q, i) {
+      if (q.manche !== mancheEnCours) {
+        mancheEnCours = q.manche;
+        var m = JTCF_QUIZ.manche(id, q.manche);
+        h += '<div class="manche"><h2><span>Manche ' + esc(q.manche) + '</span>' +
+             (m ? ' · ' + esc(m.titre) : '') + '</h2>' +
+             (m && m.sous ? '<div class="sous">' + esc(m.sous) + '</div>' : '') + '</div>';
+      }
+      var secondes = q.secondes || (q.type === 'choix' ? 45 : q.type === 'mystere' ? 40 : 25);
+      h += '<div class="q"><div class="tete"><span class="num">Question ' + (i + 1) + '</span>' +
+           '<span class="badge">' + (TYPES[q.type] || esc(q.type)) + '</span>' +
+           '<span>⏱️ ' + secondes + ' s</span>' +
+           (q.titreCourt ? '<span>' + esc(q.titreCourt) + '</span>' : '') + '</div>';
+      h += '<div class="enonce"><span class="emoji">' + esc(q.emoji) + '</span>' + esc(q.enonce) + '</div>';
+      if (q.indices) h += '<ol class="indices">' + q.indices.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>';
+      h += '<ul class="rep">' + (q.reponses || []).map(function (r, k) {
+        return '<li' + (k === q.bonne ? ' class="bonne"' : '') + '>' + (k === q.bonne ? '<span class="ok">✔ </span>' : '') + esc(r) +
+               (q.bareme ? '<span class="pts">+' + q.bareme[k] + ' pts</span>' : '') + '</li>';
+      }).join('') + '</ul>';
+      if (q.debat) h += '<div class="debat">💬 À demander à la salle : ' + esc(q.debat) + '</div>';
+      h += '<div class="reponse">' + (q.verdict ? '<b>' + esc(q.verdict) + '</b> ' : '') + esc(q.explication) + '</div>';
+      if (q.regle) h += '<div class="regle">📌 ' + esc(q.regle) + '</div>';
+      h += '</div>';
+    });
+    document.getElementById('contenu').innerHTML = h;
+    window.scrollTo(0, 0);
+  }
+
+  JTCF_QUIZ.pret.then(function () {
+    var l = JTCF_QUIZ.liste(), sel = document.getElementById('choix');
+    sel.innerHTML = l.map(function (q) {
+      return '<option value="' + q.id + '">' + q.icone + '  ' + esc(q.titre) + '  (' + q.nb + ' questions)</option>';
+    }).join('');
+    var demande = new URLSearchParams(location.search).get('id');
+    if (demande && JTCF_QUIZ.get(demande)) sel.value = demande;
+    sel.addEventListener('change', function () { afficher(sel.value); });
+    afficher(sel.value);
+  });
+
+  document.getElementById('cacher').addEventListener('click', function () {
+    var cache = document.body.classList.toggle('cache');
+    this.textContent = cache ? '👀 Montrer les réponses' : '🙈 Cacher les réponses';
+  });
+  document.getElementById('imprimer').addEventListener('click', function () { window.print(); });
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
