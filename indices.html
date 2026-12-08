@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>JTCF — Enquête</title>
+<meta name="theme-color" content="#1c2a34">
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+  :root { --or:#C9A227; --or-clair:#e8c65a; --r:#e53e3e; --v:#38a169; --eq:#C9A227; }
+  body { font-family:'Segoe UI',sans-serif; background:linear-gradient(160deg,#1c2a34,#34505f);
+         min-height:100vh; color:#fff; display:flex; flex-direction:column; padding:12px; overflow-x:hidden; }
+  .bandeau { text-align:center; padding:2px 0 10px; }
+  .bandeau .code { font-size:11px; letter-spacing:3px; color:var(--or); font-weight:800; }
+  .bandeau .moi { font-size:13px; opacity:.85; margin-top:2px; }
+  .equipe-bandeau { background:var(--eq); color:#fff; border-radius:12px; padding:8px 12px; font-weight:800; font-size:16px;
+                    text-align:center; margin-bottom:10px; text-shadow:0 1px 2px rgba(0,0,0,.35); }
+  .centre { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px; }
+  .haut { flex:1; display:flex; flex-direction:column; gap:12px; }
+  .gros { font-size:21px; font-weight:800; line-height:1.35; }
+  .petit { font-size:14px; opacity:.85; line-height:1.6; max-width:320px; }
+  .verdict { font-size:56px; }
+  .carte { background:rgba(255,255,255,.08); border-radius:18px; padding:20px 16px; width:100%; max-width:360px; }
+  input { width:100%; padding:14px; border:2px solid rgba(255,255,255,.25); border-radius:12px; font-size:17px;
+          font-family:inherit; background:rgba(255,255,255,.1); color:#fff; outline:none; text-align:center; -webkit-appearance:none; }
+  input::placeholder { color:rgba(255,255,255,.5); }
+  .btn { width:100%; padding:15px; background:var(--or); color:#22333f; border:none; border-radius:12px; font-size:16px;
+         font-weight:800; font-family:inherit; cursor:pointer; margin-top:12px; touch-action:manipulation; }
+  .btn:disabled { opacity:.45; }
+  .erreur { background:#742a2a; border-radius:10px; padding:10px 14px; font-size:13px; font-weight:600; }
+  .attente-pt { display:inline-block; animation:pulse 1.4s infinite; }
+  @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
+
+  .onglets { display:flex; gap:6px; }
+  .onglet { flex:1; padding:10px 4px; border:none; border-radius:10px; background:rgba(255,255,255,.1); color:#fff;
+            font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+  .onglet.actif { background:var(--or); color:#22333f; }
+  .indice { background:rgba(0,0,0,.28); border-left:4px solid var(--eq); border-radius:0 12px 12px 0; padding:12px 14px;
+            font-size:16px; line-height:1.45; text-align:left; }
+  .indice .t { font-size:11px; letter-spacing:2px; font-weight:800; color:var(--or-clair); margin-bottom:4px; }
+  .indice.nouveau { animation:arrive .6s cubic-bezier(.2,1.4,.5,1); box-shadow:0 0 0 2px var(--or) inset; }
+  .indice.public { border-left-color:#fff; opacity:.85; }
+  @keyframes arrive { from{transform:scale(.85);opacity:0} to{transform:scale(1);opacity:1} }
+  .secret { font-size:12px; text-align:center; opacity:.7; }
+  h5 { font-size:12px; letter-spacing:3px; color:var(--or); margin:6px 0 2px; text-align:left; }
+  .liste { display:flex; flex-direction:column; gap:6px; }
+  .choix { display:flex; align-items:center; gap:10px; background:rgba(255,255,255,.08); border:2px solid transparent;
+           border-radius:12px; padding:10px 12px; font-size:16px; text-align:left; cursor:pointer; color:#fff;
+           font-family:inherit; width:100%; touch-action:manipulation; }
+  .choix .e { font-size:22px; }
+  .choix.barre { opacity:.35; text-decoration:line-through; }
+  .choix.pris { border-color:var(--or); background:rgba(201,162,39,.25); font-weight:800; }
+  .note { font-size:12px; opacity:.65; text-align:center; }
+</style>
+</head>
+<body>
+<div class="bandeau"><div class="code" id="bCode"></div><div class="moi" id="bMoi"></div></div>
+<div id="bEquipe"></div>
+<div class="centre" id="ecran"><div class="gros">Connexion…</div></div>
+
+<script src="enqclef.js"></script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, get, set, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyBYPFGv5tMYfKkARO4HeQxPQF_55SpbfgE",
+  authDomain: "jtcf-alternance.firebaseapp.com",
+  databaseURL: "https://jtcf-alternance-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "jtcf-alternance",
+  storageBucket: "jtcf-alternance.firebasestorage.app",
+  messagingSenderId: "961150611919",
+  appId: "1:961150611919:web:ae8be337575ab1295f62ba"
+});
+const db = getDatabase(app);
+{ const a = getAuth(app); await a.authStateReady().catch(()=>{}); if (!a.currentUser) await signInAnonymously(a).catch(()=>{}); }
+
+const EQUIPES = [
+  { nom: 'Les Loupes',     em: '🔍', c: '#e53e3e' },
+  { nom: 'Les Empreintes', em: '🐾', c: '#2C6E9B' },
+  { nom: 'Les Lampes',     em: '🔦', c: '#C9A227' },
+  { nom: 'Les Carnets',    em: '📓', c: '#38a169' },
+  { nom: 'Les Chapeaux',   em: '🎩', c: '#9b59b6' }
+];
+const ecran = document.getElementById('ecran');
+const html = (x, haut) => { ecran.className = haut ? 'haut' : 'centre'; ecran.innerHTML = x; };
+const vibrer = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) { } };
+
+const code = (new URLSearchParams(location.search).get('code') || '').replace(/\D/g, '');
+if (!code) {
+  html('<div class="gros">Rejoindre l\'enquête</div><div class="carte">' +
+    '<div class="petit" style="margin:0 auto 12px">Saisis le code affiché sur l\'écran.</div>' +
+    '<input id="c" placeholder="000000" maxlength="6" inputmode="numeric" style="font-size:30px;letter-spacing:8px;font-weight:800;">' +
+    '<button class="btn" id="go">REJOINDRE</button></div>');
+  const champ = document.getElementById('c');
+  const aller = () => { const v = champ.value.replace(/\D/g, ''); if (v.length === 6) location.href = 'indices.html?code=' + v; };
+  document.getElementById('go').addEventListener('click', aller);
+  champ.addEventListener('keydown', e => { if (e.key === 'Enter') aller(); });
+  throw new Error('en attente du code');
+}
+document.getElementById('bCode').textContent = 'ENQUÊTE ' + code;
+
+const BASE = 'ateliers/enquetes/' + code;
+const CLE = 'jtcf_enquete_' + code;
+let moi = null, partie = null, E = null, onglet = 'indices', dernierTour = 0;
+let carnet = {};                     // ce que l'équipe a barré (sur ce téléphone seulement)
+let choixAcc = { qui: null, ou: null, pourquoi: null };
+try { carnet = JSON.parse(localStorage.getItem(CLE + '_carnet') || '{}'); } catch (e) { }
+
+/* ── Entrée ────────────────────────────────────────────────────────────── */
+function demanderNom() {
+  html('<div class="verdict">🕵️</div><div class="gros">Bienvenue, enquêteur !</div><div class="carte">' +
+    '<div class="petit" style="margin:0 auto 12px">Ton prénom suffit.</div>' +
+    '<input id="nom" placeholder="Ton prénom" maxlength="18" autocomplete="off">' +
+    '<button class="btn" id="ok">J\'ENTRE DANS L\'ENQUÊTE</button>' +
+    '<div class="petit" style="margin:14px auto 0;font-size:12px;opacity:.6;">Rien n\'est conservé après l\'atelier.</div></div>');
+  const champ = document.getElementById('nom'), btn = document.getElementById('ok');
+  champ.focus();
+  const entrer = async () => {
+    const nom = champ.value.trim();
+    if (nom.length < 2) { champ.focus(); return; }
+    btn.disabled = true;
+    try {
+      // Même prénom déjà inscrit (téléphone verrouillé puis rouvert) : on reprend sa place.
+      let id = null;
+      const deja = await get(ref(db, BASE + '/joueurs'));
+      if (deja.exists()) { const t = deja.val(); id = Object.keys(t).find(k => (t[k].nom || '').toLowerCase() === nom.toLowerCase()) || null; }
+      const nouveau = !id;
+      if (nouveau) id = 'j' + Math.random().toString(36).slice(2, 9);
+      moi = { id, nom };                                   // avant l'écriture (sinon l'écoute réaffiche le formulaire)
+      localStorage.setItem(CLE, JSON.stringify(moi));
+      if (nouveau) await set(ref(db, BASE + '/joueurs/' + id), { nom });
+      afficherMoi(); dessiner();
+    } catch (e) {
+      moi = null; localStorage.removeItem(CLE); btn.disabled = false;
+      const box = document.getElementById('errNom') || btn.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'errNom', className: 'erreur' }));
+      box.textContent = 'Inscription impossible : ' + (e && (e.code || e.message) || e);
+    }
+  };
+  btn.addEventListener('click', entrer);
+  champ.addEventListener('keydown', e => { if (e.key === 'Enter') entrer(); });
+}
+function afficherMoi() { document.getElementById('bMoi').textContent = moi ? moi.nom : ''; }
+
+const monEq = () => { const j = moi && partie && partie.joueurs && partie.joueurs[moi.id]; return j && j.eq !== undefined ? j.eq : null; };
+const nbEq = () => partie.nbEquipes || 4;
+function bandeauEquipe() {
+  const e = monEq(), b = document.getElementById('bEquipe');
+  if (e === null || partie.etat === 'attente') { b.innerHTML = ''; return; }
+  const q = EQUIPES[e];
+  document.documentElement.style.setProperty('--eq', q.c);
+  b.innerHTML = '<div class="equipe-bandeau">' + q.em + ' ' + q.nom + '</div>';
+}
+/* Les indices secrets de mon équipe : l'indice i du tour va à l'équipe i modulo le nombre d'équipes. */
+function mesIndices(jusquAuTour) {
+  const e = monEq(), l = [];
+  E.tours.slice(0, jusquAuTour).forEach((t, k) => t.secrets.forEach((s, i) => { if (i % nbEq() === e) l.push({ tour: k + 1, texte: s }); }));
+  return l;
+}
+
+/* ── Le carnet : on barre ce qu'on a éliminé ───────────────────────────── */
+function carnetHtml() {
+  const bloc = (titre, cle, l) => '<h5>' + titre + '</h5><div class="liste">' + l.map(o =>
+    '<button class="choix' + (carnet[cle + o.id] ? ' barre' : '') + '" data-c="' + cle + o.id + '"><span class="e">' + o.emoji + '</span>' + o.nom + '</button>').join('') + '</div>';
+  return '<div class="note">Touchez une piste pour la barrer quand vous l\'avez éliminée.</div>' +
+    bloc('QUI ?', 's_', E.suspects) + bloc('OÙ ?', 'l_', E.lieux) + bloc('POURQUOI ?', 'r_', E.raisons);
+}
+function brancherCarnet() {
+  ecran.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
+    carnet[b.dataset.c] = !carnet[b.dataset.c];
+    localStorage.setItem(CLE + '_carnet', JSON.stringify(carnet));
+    b.classList.toggle('barre');
+  }));
+}
+function ongletsHtml() {
+  return '<div class="onglets"><button class="onglet' + (onglet === 'indices' ? ' actif' : '') + '" data-o="indices">🔒 Nos indices</button>' +
+         '<button class="onglet' + (onglet === 'carnet' ? ' actif' : '') + '" data-o="carnet">📋 Carnet</button></div>';
+}
+function brancherOnglets() {
+  ecran.querySelectorAll('[data-o]').forEach(b => b.addEventListener('click', () => { onglet = b.dataset.o; dessiner(); }));
+}
+
+/* ── L'accusation ──────────────────────────────────────────────────────── */
+function accusationHtml() {
+  const bloc = (titre, cle, l) => '<h5>' + titre + '</h5><div class="liste">' + l.map(o =>
+    '<button class="choix' + (choixAcc[cle] === o.id ? ' pris' : '') + '" data-a="' + cle + '" data-v="' + o.id + '"><span class="e">' + o.emoji + '</span>' + o.nom + '</button>').join('') + '</div>';
+  const pret = choixAcc.qui && choixAcc.ou && choixAcc.pourquoi;
+  return '<div class="gros" style="text-align:center">⚖️ Votre accusation</div>' +
+    '<div class="note">Mettez-vous d\'accord : une seule accusation par équipe, et on ne peut plus la changer.</div>' +
+    bloc('QUI ?', 'qui', E.suspects) + bloc('OÙ ?', 'ou', E.lieux) + bloc('POURQUOI ?', 'pourquoi', E.raisons) +
+    '<button class="btn" id="accuser"' + (pret ? '' : ' disabled') + '>ENVOYER L\'ACCUSATION</button>';
+}
+function brancherAccusation() {
+  ecran.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { choixAcc[b.dataset.a] = b.dataset.v; dessiner(); }));
+  const btn = document.getElementById('accuser');
+  if (btn) btn.addEventListener('click', async () => {
+    const n = l => (E[l].find(o => o.id === choixAcc[l === 'suspects' ? 'qui' : l === 'lieux' ? 'ou' : 'pourquoi']) || {}).nom;
+    if (!confirm('On accuse ' + n('suspects') + ', à ' + n('lieux') + ', pour : ' + n('raisons') + ' ?')) return;
+    btn.disabled = true;
+    // Transaction : si un coéquipier a envoyé juste avant, on garde la sienne.
+    await runTransaction(ref(db, BASE + '/equipes/' + monEq() + '/accusation'), cur => cur || Object.assign({ le: Date.now(), par: moi.nom }, choixAcc));
+    vibrer(120);
+  });
+}
+
+/* ── L'écran du téléphone ──────────────────────────────────────────────── */
+function dessiner() {
+  if (!partie) {
+    document.getElementById('bEquipe').innerHTML = '';
+    html('<div class="erreur">Cette enquête n\'existe pas ou vient d\'être fermée.</div>' +
+         '<button class="btn" style="max-width:240px" onclick="location.href=\'indices.html\'">SAISIR UN AUTRE CODE</button>');
+    return;
+  }
+  if (!moi) { demanderNom(); return; }
+  bandeauEquipe();
+  const e = monEq(), t = partie.tour || 0;
+
+  switch (partie.etat) {
+    case 'attente':
+      html('<div class="verdict">🎉</div><div class="gros">Tu es dans l\'enquête</div>' +
+           '<div class="petit">Regarde l\'écran : les équipes vont être formées<span class="attente-pt">…</span></div>');
+      break;
+    case 'equipes': case 'histoire':
+      if (e === null) { html('<div class="gros">On te place dans une équipe<span class="attente-pt">…</span></div>'); break; }
+      html('<div class="verdict">' + EQUIPES[e].em + '</div><div class="gros">Ton équipe :<br>' + EQUIPES[e].nom + '</div>' +
+           '<div class="petit">Avec : ' + (Object.values(partie.joueurs || {}).filter(j => j.eq === e && j.nom !== moi.nom).map(j => j.nom).join(', ') || 'toi seul pour l\'instant') + '</div>' +
+           '<div class="petit">' + (partie.etat === 'histoire' ? 'Écoute bien l\'histoire sur l\'écran<span class="attente-pt">…</span>' : 'Rejoins ton équipe et regarde l\'écran.') + '</div>');
+      break;
+    case 'tour': {
+      if (e === null) { html('<div class="gros">On te place dans une équipe<span class="attente-pt">…</span></div>'); break; }
+      if (t > dernierTour) { if (dernierTour) vibrer([80, 60, 80]); dernierTour = t; onglet = 'indices'; }
+      let corps;
+      if (onglet === 'carnet') corps = carnetHtml();
+      else {
+        const l = mesIndices(t).reverse();
+        corps = '<div class="secret">🤫 Ces indices sont SECRETS : seule votre équipe les a.<br>À vous de décider ce que vous partagez !</div>' +
+          (l.length ? l.map(x => '<div class="indice' + (x.tour === t ? ' nouveau' : '') + '"><div class="t">' + (x.tour === t ? '🆕 TOUR ' : 'TOUR ') + x.tour + '</div>' + x.texte + '</div>').join('')
+                    : '<div class="petit" style="margin:0 auto">Pas d\'indice secret pour vous à ce tour : écoutez les autres équipes !</div>') +
+          '<h5>SUR L\'ÉCRAN</h5>' + E.tours.slice(0, t).map((x, k) => '<div class="indice public"><div class="t">📢 TOUR ' + (k + 1) + '</div>' + x.public + '</div>').reverse().join('');
+      }
+      html(ongletsHtml() + corps, true);
+      brancherOnglets(); if (onglet === 'carnet') brancherCarnet();
+      break;
+    }
+    case 'accusation': {
+      if (e === null) { html('<div class="gros">On te place dans une équipe<span class="attente-pt">…</span></div>'); break; }
+      const a = partie.equipes && partie.equipes[e] && partie.equipes[e].accusation;
+      if (a) {
+        const nm = (l, id) => { const o = E[l].find(x => x.id === id); return o ? o.emoji + ' ' + o.nom : ''; };
+        html('<div class="verdict">✅</div><div class="gros">Accusation envoyée</div>' +
+             '<div class="petit">par ' + a.par + '</div><div class="carte" style="text-align:left;line-height:1.9">' +
+             nm('suspects', a.qui) + '<br>' + nm('lieux', a.ou) + '<br>' + nm('raisons', a.pourquoi) + '</div>' +
+             '<div class="petit">Regarde l\'écran pour la vérité<span class="attente-pt">…</span></div>');
+      } else {
+        html(accusationHtml(), true);
+        brancherAccusation();
+      }
+      break;
+    }
+    case 'verite':
+      html('<div class="verdict">👀</div><div class="gros">La vérité éclate…</div><div class="petit">Tout se passe sur l\'écran !</div>');
+      break;
+    case 'classement': case 'finie': {
+      const q = e !== null && partie.equipes && partie.equipes[e];
+      html('<div class="verdict">🏆</div><div class="gros">' + (q && q.score !== undefined ? q.score + ' points' : 'Terminé !') + '</div>' +
+           '<div class="petit">' + (q && q.detail ? q.detail : '') + '</div>' +
+           '<div class="petit">Merci d\'avoir mené l\'enquête !</div>');
+      break;
+    }
+    default:
+      html('<div class="gros">Un instant<span class="attente-pt">…</span></div>');
+  }
+}
+
+/* ── Démarrage ─────────────────────────────────────────────────────────── */
+(async function () {
+  const snap = await get(ref(db, BASE));
+  if (!snap.exists()) { partie = null; dessiner(); return; }
+  E = JTCF_ENQUETES[snap.val().enquete];
+  try { const g = JSON.parse(localStorage.getItem(CLE) || 'null'); if (g && snap.val().joueurs && snap.val().joueurs[g.id]) moi = g; } catch (e) { }
+  afficherMoi();
+  onValue(ref(db, BASE), s => { partie = s.val(); dessiner(); });
+})();
+</script>
+<script src="pied.js"></script>
+</body>
+</html>
