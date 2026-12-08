@@ -149,6 +149,7 @@ function demanderNom() {
     const nom = champ.value.trim();
     if (nom.length < 2) { champ.focus(); return; }
     btn.disabled = true;
+    try {
 
     // Ce prénom est-il déjà là ? On reprend sa place plutôt que d'en créer une
     // seconde — c'est le cas du téléphone verrouillé puis rouvert.
@@ -165,6 +166,11 @@ function demanderNom() {
     moi = { id, nom, av: avatar };
     localStorage.setItem(CLE, JSON.stringify(moi));
     afficherMoi();
+    } catch (e) {
+      btn.disabled = false;
+      const box = document.getElementById('errNom') || btn.insertAdjacentElement('afterend', Object.assign(document.createElement('div'), { id: 'errNom', className: 'erreur' }));
+      box.textContent = 'Inscription impossible : ' + (e && (e.code || e.message) || e);
+    }
   };
   btn.addEventListener('click', entrer);
   champ.addEventListener('keydown', e => { if (e.key === 'Enter') entrer(); });
