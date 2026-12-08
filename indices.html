@@ -58,7 +58,7 @@
 <div id="bEquipe"></div>
 <div class="centre" id="ecran"><div class="gros">Connexion…</div></div>
 
-<script src="enqclef.js"></script>
+<script src="enquetes.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, get, set, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
@@ -160,11 +160,12 @@ function mesIndices(jusquAuTour) {
 }
 
 /* ── Le carnet : on barre ce qu'on a éliminé ───────────────────────────── */
+const LIB = () => E.libelles || ['QUI ?', 'OÙ ?', 'POURQUOI ?'];
 function carnetHtml() {
   const bloc = (titre, cle, l) => '<h5>' + titre + '</h5><div class="liste">' + l.map(o =>
     '<button class="choix' + (carnet[cle + o.id] ? ' barre' : '') + '" data-c="' + cle + o.id + '"><span class="e">' + o.emoji + '</span>' + o.nom + '</button>').join('') + '</div>';
   return '<div class="note">Touchez une piste pour la barrer quand vous l\'avez éliminée.</div>' +
-    bloc('QUI ?', 's_', E.suspects) + bloc('OÙ ?', 'l_', E.lieux) + bloc('POURQUOI ?', 'r_', E.raisons);
+    bloc(LIB()[0], 's_', E.suspects) + bloc(LIB()[1], 'l_', E.lieux) + bloc(LIB()[2], 'r_', E.raisons);
 }
 function brancherCarnet() {
   ecran.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', () => {
@@ -188,7 +189,7 @@ function accusationHtml() {
   const pret = choixAcc.qui && choixAcc.ou && choixAcc.pourquoi;
   return '<div class="gros" style="text-align:center">⚖️ Votre accusation</div>' +
     '<div class="note">Mettez-vous d\'accord : une seule accusation par équipe, et on ne peut plus la changer.</div>' +
-    bloc('QUI ?', 'qui', E.suspects) + bloc('OÙ ?', 'ou', E.lieux) + bloc('POURQUOI ?', 'pourquoi', E.raisons) +
+    bloc(LIB()[0], 'qui', E.suspects) + bloc(LIB()[1], 'ou', E.lieux) + bloc(LIB()[2], 'pourquoi', E.raisons) +
     '<button class="btn" id="accuser"' + (pret ? '' : ' disabled') + '>ENVOYER L\'ACCUSATION</button>';
 }
 function brancherAccusation() {
@@ -196,7 +197,7 @@ function brancherAccusation() {
   const btn = document.getElementById('accuser');
   if (btn) btn.addEventListener('click', async () => {
     const n = l => (E[l].find(o => o.id === choixAcc[l === 'suspects' ? 'qui' : l === 'lieux' ? 'ou' : 'pourquoi']) || {}).nom;
-    if (!confirm('On accuse ' + n('suspects') + ', à ' + n('lieux') + ', pour : ' + n('raisons') + ' ?')) return;
+    if (!confirm('Notre accusation :\n' + n('suspects') + '\n' + n('lieux') + '\n' + n('raisons') + '\n\nOn envoie ?')) return;
     btn.disabled = true;
     // Transaction : si un coéquipier a envoyé juste avant, on garde la sienne.
     await runTransaction(ref(db, BASE + '/equipes/' + monEq() + '/accusation'), cur => cur || Object.assign({ le: Date.now(), par: moi.nom }, choixAcc));
@@ -275,6 +276,7 @@ function dessiner() {
 
 /* ── Démarrage ─────────────────────────────────────────────────────────── */
 (async function () {
+  await window.JTCF_ENQUETES_PRET;
   const snap = await get(ref(db, BASE));
   if (!snap.exists()) { partie = null; dessiner(); return; }
   E = JTCF_ENQUETES[snap.val().enquete];

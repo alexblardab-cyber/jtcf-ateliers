@@ -94,7 +94,7 @@
 <main id="scene"><div class="titre">Chargement…</div></main>
 <footer id="pilote"></footer>
 
-<script src="enqclef.js"></script>
+<script src="enquetes.js"></script>
 <script>
 document.getElementById('plein').addEventListener('click', function () {
   try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (x) { }
@@ -183,6 +183,7 @@ const joueurs = () => { const j = (partie && partie.joueurs) || {}; return Objec
 const nbEq = () => (partie && partie.nbEquipes) || 4;
 const membres = e => joueurs().filter(j => j.eq === e);
 const accusation = e => partie && partie.equipes && partie.equipes[e] && partie.equipes[e].accusation;
+const LIB = () => E.libelles || ['QUI ?', 'OÙ ?', 'POURQUOI ?'];
 const nomDe = (liste, id) => { const x = E[liste].find(o => o.id === id); return x ? x.emoji + ' ' + x.nom : '—'; };
 
 /* ── Choix ─────────────────────────────────────────────────────────────── */
@@ -256,7 +257,7 @@ function brancherDeplacements() {
 }
 function tableauHtml() {
   const col = (t, l) => '<div class="colonne"><h4>' + t + '</h4>' + l.map(o => '<div>' + o.emoji + ' ' + o.nom + '</div>').join('') + '</div>';
-  return '<div class="tableau">' + col('QUI ?', E.suspects) + col('OÙ ?', E.lieux) + col('POURQUOI ?', E.raisons) + '</div>';
+  return '<div class="tableau">' + col(LIB()[0], E.suspects) + col(LIB()[1], E.lieux) + col(LIB()[2], E.raisons) + '</div>';
 }
 
 function dessiner() {
@@ -320,7 +321,7 @@ function dessiner() {
       if (dejaJoue !== 'accusation') { dejaJoue = 'accusation'; Sons.jouer('indice'); lancerChrono(3); }
       const nbA = EQUIPES.slice(0, nbEq()).filter((_, e) => accusation(e)).length;
       scene.innerHTML = '<div class="grand-emoji">⚖️</div><div class="titre">L\'heure de l\'accusation !</div>' +
-        '<div class="sous">Chaque équipe choisit sur un téléphone : <b>QUI</b>, <b>OÙ</b> et <b>POURQUOI</b>.<br>Une seule accusation par équipe. Les plus rapides gagnent un bonus !</div>' +
+        '<div class="sous">Chaque équipe choisit sur un téléphone : <b>' + LIB().join('</b>, <b>').replace(/ \?/g, '') + '</b>.<br>Une seule accusation par équipe. Les plus rapides gagnent un bonus !</div>' +
         '<div class="chrono" id="chrono">' + texteChrono() + '</div>' + equipesHtml(true);
       brancherDeplacements();
       boutons([{ texte: 'RÉVÉLER LA VÉRITÉ (' + nbA + '/' + nbEq() + ')', faire: () => {
@@ -333,10 +334,10 @@ function dessiner() {
       const st = partie.etape || 0, sol = E.solution;
       fil.textContent = 'La vérité';
       const etapes = [
-        ['QUI ?', '🕵️', E.verite.qui, nomDe('suspects', sol.qui)],
-        ['OÙ ?', '📍', E.verite.ou, nomDe('lieux', sol.ou)],
-        ['POURQUOI ?', '💡', E.verite.pourquoi, nomDe('raisons', sol.pourquoi)],
-        ['ET KÉVIN ?', '🏃', E.verite.kevin, '']
+        [LIB()[0], '🕵️', E.verite.qui, nomDe('suspects', sol.qui)],
+        [LIB()[1], '📍', E.verite.ou, nomDe('lieux', sol.ou)],
+        [LIB()[2], '💡', E.verite.pourquoi, nomDe('raisons', sol.pourquoi)],
+        [E.verite.fausse.titre, E.verite.fausse.emoji, E.verite.fausse.texte, '']
       ];
       if (st < etapes.length) {
         const x = etapes[st];
@@ -352,7 +353,7 @@ function dessiner() {
         if (dejaJoue !== 'morale') { dejaJoue = 'morale'; Sons.jouer('fanfare'); Confettis.lancer(120); }
         scene.innerHTML = '<div class="grand-emoji">💛</div><div class="titre">Ce qu\'on retient</div>' +
           '<div class="morale">' + E.verite.morale + '</div>' +
-          '<div class="sous">Kévin était le suspect idéal… et pourtant.<br>Avant d\'accuser, on écoute, on vérifie, on échange.</div>';
+          '<div class="sous">' + (E.verite.apres || '') + '</div>';
         boutons([{ texte: '🏆 CLASSEMENT DES ÉQUIPES', faire: classer }]);
       }
       break;
@@ -403,7 +404,7 @@ window.addEventListener('beforeunload', e => {
   if (code) remove(ref(db, chemin()));
 });
 
-choisir();
+window.JTCF_ENQUETES_PRET.then(choisir);
 </script>
 <script src="pied.js"></script>
 </body>

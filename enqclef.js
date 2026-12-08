@@ -8,8 +8,9 @@
    ► Tous les personnages sont inventés.
    ► Chaque tour a 5 indices secrets (un par équipe quand il y a 5 équipes ;
      avec moins d'équipes, certaines en reçoivent deux).
-   ► Les indices s'écrivent avec les identifiants ci-dessous
-     (suspects, lieux, raisons) seulement dans « solution ».
+   ► Les identifiants (suspects, lieux, raisons) servent seulement dans
+     « solution ». « libelles » (facultatif) change les trois questions,
+     par exemple QUI ? / COMMENT ? / POURQUOI ?
    ========================================================================== */
 
 window.JTCF_ENQUETES = window.JTCF_ENQUETES || {};
@@ -97,7 +98,9 @@ window.JTCF_ENQUETES['cle-usb'] = {
     qui:      'C\'était <b>Nadia</b>, la secrétaire d\'accueil !',
     ou:       'La clé dormait bien au chaud dans <b>le tiroir fermé à clé de l\'accueil</b>.',
     pourquoi: 'Elle y ajoutait en secret <b>un diaporama des plus belles photos de l\'année</b>, pour la fête de fin de formation. Elle comptait la remettre avant midi… mais le téléphone de l\'accueil n\'a pas arrêté de sonner.',
-    kevin:    'Et Kévin ? Il était juste… <b>en retard</b>. Comme d\'habitude. 😅<br>Tout le monde l\'a soupçonné, et il n\'y était pour rien.',
-    morale:   'On ne juge pas quelqu\'un sur les apparences.'
+    fausse:   { titre: 'ET KÉVIN ?', emoji: '🏃',
+                texte: 'Et Kévin ? Il était juste… <b>en retard</b>. Comme d\'habitude. 😅<br>Tout le monde l\'a soupçonné, et il n\'y était pour rien.' },
+    morale:   'On ne juge pas quelqu\'un sur les apparences.',
+    apres:    'Kévin était le suspect idéal… et pourtant.<br>Avant d\'accuser, on écoute, on vérifie, on échange.'
   }
 };
