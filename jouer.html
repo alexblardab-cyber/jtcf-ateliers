@@ -213,7 +213,7 @@ function dessiner() {
         const cls = q.reponses.length === 3 ? ' trois' : (q.reponses.length === 2 ? ' deux' : '');
         html('<div class="petit" style="opacity:.7;">Question ' + (n + 1) + ' sur ' + quiz.questions.length + '</div>' +
              (q.type === 'mystere'
-               ? '<div class="gros" style="font-size:17px;">🔍 Quelle règle se cache derrière les indices ?</div>'
+               ? '<div class="gros" style="font-size:17px;">' + (q.enonce === 'Qui suis-je ?' ? '🔍 Qui suis-je ?' : '🔍 Quelle règle se cache derrière les indices ?') + '</div>'
                : '<div class="gros" style="font-size:16px;">' + q.enonce + '</div>') +
              '<div class="reponses' + cls + '">' +
                q.reponses.map((r, i) =>
