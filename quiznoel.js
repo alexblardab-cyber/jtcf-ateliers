@@ -61,6 +61,34 @@
         verdict:'Vrai !',
         explication:'Ils deviennent roses grâce aux petites crevettes et aux algues qu\'ils mangent. Vous êtes ce que vous mangez.' },
 
+      { manche:1, type:'vf', emoji:'🦐',
+        enonce:'Le cœur de la crevette se trouve dans sa tête.',
+        reponses:VF, bonne:0,
+        debat:'Qui va regarder sa crevette autrement ?',
+        verdict:'Vrai !',
+        explication:'Il est logé dans la partie avant, celle qu\'on enlève souvent. La crevette a donc vraiment la tête sur le cœur.' },
+
+      { manche:1, type:'vf', emoji:'🐠',
+        enonce:'Le poisson rouge a une mémoire de trois secondes.',
+        reponses:VF, bonne:1,
+        debat:'Qui a déjà eu un poisson rouge rancunier ?',
+        verdict:'Faux !',
+        explication:'Des expériences montrent qu\'il se souvient de certaines choses pendant des semaines, voire des mois. Il vous a reconnu, c\'est certain.' },
+
+      { manche:1, type:'vf', emoji:'🐌',
+        enonce:'L\'escargot possède des milliers de dents.',
+        reponses:VF, bonne:0,
+        debat:'Qui l\'aurait parié ?',
+        verdict:'Vrai !',
+        explication:'Elles sont minuscules et alignées sur une sorte de langue râpeuse. Pas besoin de dentiste, elles se renouvellent.' },
+
+      { manche:1, type:'vf', emoji:'🐄',
+        enonce:'Selon des chercheurs, les vaches stressent moins quand elles sont avec leur meilleure amie.',
+        reponses:VF, bonne:0,
+        debat:'Et vous, vous travaillez mieux à côté de qui ?',
+        verdict:'Vrai !',
+        explication:'Des études ont mesuré un rythme cardiaque plus calme quand elles sont avec une compagne préférée. Comme nous en binôme.' },
+
       /* ── MANCHE 2 · LA RÉUNION LÉ LA ! ───────────────────────────────── */
       { manche:2, type:'choix', emoji:'⛰️', secondes:25,
         enonce:'Quel est le point culminant de La Réunion ?',
@@ -97,6 +125,41 @@
         verdict:'Le letchi !',
         explication:'Décembre, c\'est la pleine saison. On en mange tellement qu\'on oublie parfois le dessert.' },
 
+      { manche:2, type:'choix', emoji:'🏛️', secondes:20,
+        enonce:'Quelle ville est le chef-lieu de La Réunion ?',
+        reponses:['Saint-Pierre', 'Saint-Paul', 'Saint-Denis', 'Saint-Joseph'],
+        bonne:2,
+        verdict:'Saint-Denis !',
+        explication:'C\'est là que siègent la préfecture et la Région. Saint-Joseph reste la capitale du curcuma, et c\'est déjà pas mal.' },
+
+      { manche:2, type:'choix', emoji:'🗺️', secondes:25,
+        enonce:'Quelle est la commune la plus étendue de La Réunion ?',
+        reponses:['Saint-Paul', 'Saint-Benoît', 'Le Tampon', 'Saint-Philippe'],
+        bonne:0,
+        verdict:'Saint-Paul !',
+        explication:'Plus de 240 km², du littoral jusqu\'aux hauts, avec une partie de Mafate. Il faut du temps pour en faire le tour.' },
+
+      { manche:2, type:'choix', emoji:'🫘', secondes:20,
+        enonce:'Quelle spécialité a fait la réputation de Cilaos ?',
+        reponses:['Les lentilles', 'Le café', 'La vanille', 'Les pommes'],
+        bonne:0,
+        verdict:'Les lentilles !',
+        explication:'Petites, savoureuses et cultivées en altitude. Avec un bon rougail saucisses, c\'est imbattable.' },
+
+      { manche:2, type:'choix', emoji:'🦔', secondes:20,
+        enonce:'À La Réunion, qu\'est-ce qu\'un tangue ?',
+        reponses:['Une danse', 'Un petit mammifère couvert de piquants', 'Un piment très fort', 'Une vague de Saint-Leu'],
+        bonne:1,
+        verdict:'Un petit mammifère !',
+        explication:'Il ressemble un peu à un hérisson et sort surtout à la saison chaude. On le croise plus souvent sur la route que dans un bureau.' },
+
+      { manche:2, type:'choix', emoji:'🐦', secondes:20,
+        enonce:'Quel oiseau blanc à longue queue est un symbole de La Réunion ?',
+        reponses:['Le martin', 'Le paille-en-queue', 'Le bulbul', 'La mouette'],
+        bonne:1,
+        verdict:'Le paille-en-queue !',
+        explication:'On le reconnaît à ses deux longues plumes de queue. On le voit planer près des falaises et des ravines.' },
+
       /* ── MANCHE 3 · NOËL AUTOUR DU MONDE ─────────────────────────────── */
       { manche:3, type:'choix', emoji:'🍗', secondes:25,
         enonce:'Dans quel pays beaucoup de familles commandent du poulet frit dans un fast-food pour Noël ?',
@@ -125,6 +188,48 @@
         bonne:0,
         verdict:'Rudolph !',
         explication:'Robert, Rodrigue et Raymond ont postulé, mais leur nez n\'éclairait pas assez.' },
+
+      { manche:3, type:'choix', emoji:'🦌', secondes:20,
+        enonce:'Sans compter Rudolph, combien de rennes tirent le traîneau du Père Noël ?',
+        reponses:['4', '6', '8', '12'],
+        bonne:2,
+        verdict:'Huit !',
+        explication:'Tornade, Danseur, Furie, Fringant, Comète, Cupidon, Tonnerre et Éclair. Une vraie équipe, avec un manager au nez rouge.' },
+
+      { manche:3, type:'choix', emoji:'🧙‍♀️', secondes:25,
+        enonce:'En Italie, qui apporte des cadeaux aux enfants le 6 janvier ?',
+        reponses:['La Befana, une gentille sorcière', 'Le Pape', 'Un dragon', 'Le facteur'],
+        bonne:0,
+        verdict:'La Befana !',
+        explication:'Elle passe sur son balai et dépose des bonbons aux enfants sages… et du charbon aux autres.' },
+
+      { manche:3, type:'choix', emoji:'⛵', secondes:25,
+        enonce:'Aux Pays-Bas, comment Saint-Nicolas arrive-t-il chaque année ?',
+        reponses:['En avion', 'En bateau', 'En trottinette', 'En traîneau'],
+        bonne:1,
+        verdict:'En bateau !',
+        explication:'Selon la tradition, il arrive d\'Espagne par la mer, et des foules l\'accueillent sur les quais.' },
+
+      { manche:3, type:'choix', emoji:'🇮🇸', secondes:25,
+        enonce:'En Islande, combien de lutins farceurs viennent rendre visite aux enfants avant Noël ?',
+        reponses:['3', '7', '13', '24'],
+        bonne:2,
+        verdict:'Treize !',
+        explication:'Un par nuit pendant les treize nuits avant Noël. L\'un d\'eux a la réputation de voler les saucisses.' },
+
+      { manche:3, type:'choix', emoji:'🪅', secondes:25,
+        enonce:'Au Mexique, combien de nuits de fête, les « Posadas », précèdent Noël ?',
+        reponses:['3', '9', '15', '30'],
+        bonne:1,
+        verdict:'Neuf !',
+        explication:'Du 16 au 24 décembre, avec chants, processions et piñatas. Neuf soirées de fête : on comprend mieux l\'ambiance.' },
+
+      { manche:3, type:'choix', emoji:'🏄', secondes:20,
+        enonce:'En Australie, à quelle saison tombe Noël ?',
+        reponses:['L\'hiver', 'Le printemps', 'L\'été', 'L\'automne'],
+        bonne:2,
+        verdict:'L\'été, comme chez nous !',
+        explication:'Barbecue et plage au menu. Le Père Noël y est parfois représenté en short, sur une planche de surf.' },
 
       /* ── MANCHE 4 · LE BUREAU EN FOLIE ───────────────────────────────── */
       { manche:4, type:'choix', emoji:'🔑', secondes:25,
@@ -168,6 +273,62 @@
         debat:'Qui a des preuves ?',
         verdict:'Vrai. Tout le monde le sait.',
         explication:'Ce n\'est pas démontré scientifiquement, mais aucun assistant de direction n\'a jamais prouvé le contraire.' },
+
+      { manche:4, type:'vf', emoji:'🌙',
+        enonce:'Envoyer des mails professionnels à 23 h montre surtout qu\'on est très motivé.',
+        reponses:VF, bonne:1,
+        debat:'Et celui qui les reçoit, il en pense quoi ?',
+        verdict:'Faux !',
+        explication:'Les salariés ont un droit à la déconnexion. Programmer l\'envoi pour le lendemain matin, c\'est plus respectueux… et moins inquiétant.' },
+
+      { manche:4, type:'choix', emoji:'📎', secondes:20,
+        enonce:'Dans un mail, que signifie « PJ » ?',
+        reponses:['Pyjama', 'Pièce jointe', 'Petit-déjeuner', 'Projet judiciaire'],
+        bonne:1,
+        verdict:'Pièce jointe !',
+        explication:'Et le grand classique : écrire « voir PJ »… en oubliant de la joindre.' },
+
+      { manche:4, type:'choix', emoji:'⚡', secondes:20,
+        enonce:'Que veut dire « ASAP » dans un message ?',
+        reponses:['Après Sieste, Avant Pause', 'Aussi vite que possible', 'Avec Sucre Avec Pain', 'À Samedi, Avec Plaisir'],
+        bonne:1,
+        verdict:'Aussi vite que possible !',
+        explication:'C\'est l\'abréviation anglaise de « as soon as possible ». À utiliser avec modération, sinon tout devient urgent.' },
+
+      { manche:4, type:'choix', emoji:'📄', secondes:20,
+        enonce:'Que signifie « CDI » ?',
+        reponses:['Café Débordant Interdit', 'Contrat à durée indéterminée', 'Collègue Distrait Incorrigible', 'Centre de documentation informatique'],
+        bonne:1,
+        verdict:'Contrat à durée indéterminée !',
+        explication:'Le contrat de référence en France. Le café débordant, lui, reste interdit dans tous les contrats.' },
+
+      { manche:4, type:'choix', emoji:'🥛',
+        titreCourt:'Le yaourt disparu',
+        enonce:'Votre yaourt a encore disparu du frigo de la salle de pause. Que faites-vous ?',
+        reponses:[
+          'J\'organise une enquête avec relevé d\'empreintes',
+          'Je mets un mot sympa et je note mon nom sur mes affaires',
+          'Je mange le yaourt de quelqu\'un d\'autre pour me venger',
+          'Je ne dis rien et je rumine pendant trois mois'
+        ],
+        bonne:1, bareme:[60, 150, 0, 30],
+        debat:'Qui a déjà été victime ?',
+        verdict:'Un mot sympa et un nom sur la boîte.',
+        explication:'Souvent, c\'est une erreur et pas un vol. Un message calme règle le problème sans abîmer l\'ambiance.' },
+
+      { manche:4, type:'choix', emoji:'⏳',
+        titreCourt:'La réunion qui déborde',
+        enonce:'La réunion devait durer 30 minutes, elle en est à 1 h 15. Vous avez un autre rendez-vous. Que faites-vous ?',
+        reponses:[
+          'Je fais semblant d\'avoir un appel urgent',
+          'Je préviens poliment que je dois partir et je demande le compte-rendu',
+          'Je reste et je rate mon rendez-vous',
+          'Je m\'endors discrètement'
+        ],
+        bonne:1, bareme:[40, 150, 60, 0],
+        debat:'Partir avant la fin, c\'est impoli ?',
+        verdict:'Prévenir et demander le compte-rendu.',
+        explication:'C\'est honnête, ça respecte vos engagements, et vous ne perdez pas l\'information.' },
 
       /* ── MANCHE 5 · QUI SUIS-JE ? ────────────────────────────────────── */
       { manche:5, type:'mystere', emoji:'🔍',
@@ -216,7 +377,142 @@
         reponses:['Le tangue', 'Le dodo', 'Le paille-en-queue', 'Le mammouth'],
         bonne:1,
         verdict:'Le dodo !',
-        explication:'Le célèbre oiseau de l\'île Maurice a disparu à la fin du XVIIe siècle. Il est devenu le symbole des espèces à protéger.' }
+        explication:'Le célèbre oiseau de l\'île Maurice a disparu à la fin du XVIIe siècle. Il est devenu le symbole des espèces à protéger.' },
+
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'Je fais beaucoup de bruit pour pas grand-chose.',
+          'Je me bloque toujours au pire moment.',
+          'On me nourrit avec des feuilles A4.'
+        ],
+        reponses:['Le photocopieur', 'Le chef', 'Le distributeur de boissons', 'Le stagiaire'],
+        bonne:0,
+        verdict:'Le photocopieur !',
+        explication:'Bourrage papier en salle 2. Encore.' },
+
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'On me mange presque tous les jours à La Réunion.',
+          'J\'arrive avec du riz et des grains.',
+          'Je peux être au poulet, au porc ou aux crevettes.'
+        ],
+        reponses:['Le rougail', 'Le cari', 'Le civet', 'Le gratin'],
+        bonne:1,
+        verdict:'Le cari !',
+        explication:'Le plat roi de l\'île. Chaque famille a sa recette, et chacune est la meilleure.' },
+
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'Sans moi, beaucoup de gens ne se réveillent pas vraiment.',
+          'Je suis le lieu de toutes les discussions au bureau.',
+          'Je fais « pschhh » et je sens bon.'
+        ],
+        reponses:['La photocopieuse', 'La machine à café', 'La climatisation', 'Le micro-ondes'],
+        bonne:1,
+        verdict:'La machine à café !',
+        explication:'Le vrai centre névralgique de toute entreprise. Les meilleures idées y naissent.' },
+
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'Je vis dans l\'océan depuis des millions d\'années.',
+          'Je reviens pondre sur la plage où je suis née.',
+          'À Saint-Leu, un centre de soins porte mon nom.'
+        ],
+        reponses:['Le requin', 'La baleine', 'La tortue marine', 'Le dauphin'],
+        bonne:2,
+        verdict:'La tortue marine !',
+        explication:'Kélonia, à Saint-Leu, soigne et étudie les tortues de l\'océan Indien.' },
+
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'Je reviens chaque semaine.',
+          'Tout le monde dit qu\'il ne m\'aime pas.',
+          'Je viens juste après le dimanche.'
+        ],
+        reponses:['Le vendredi', 'Le lundi', 'Le jour férié', 'Le mercredi'],
+        bonne:1,
+        verdict:'Le lundi !',
+        explication:'Le jour le plus détesté de la semaine. Pourtant, c\'est lui qui nous réunit aujourd\'hui.' },
+
+      { manche:5, type:'mystere', emoji:'🔍',
+        enonce:'Qui suis-je ?',
+        indices:[
+          'On me décore une fois par an.',
+          'On dépose des cadeaux à mes pieds.',
+          'Après les fêtes, on m\'oublie dans un coin.'
+        ],
+        reponses:['Le sapin de Noël', 'Le Père Noël', 'Le paillasson', 'Le directeur'],
+        bonne:0,
+        verdict:'Le sapin de Noël !',
+        explication:'Qu\'il soit vrai ou en plastique, il reste la star de décembre.' },
+      /* ── MANCHE 6 · SPORTS ET LOISIRS ────────────────────────────────── */
+      { manche:6, type:'choix', emoji:'🏃', secondes:20,
+        enonce:'Quel est le surnom du Grand Raid de La Réunion ?',
+        reponses:['La Course des Braves', 'La Diagonale des Fous', 'Le Marathon des Volcans', 'La Traversée Péi'],
+        bonne:1,
+        verdict:'La Diagonale des Fous !',
+        explication:'Plus de 160 km à travers l\'île, avec des milliers de mètres de dénivelé. Il faut être un peu fou, effectivement.' },
+
+      { manche:6, type:'choix', emoji:'⚽', secondes:20,
+        enonce:'Combien de joueurs par équipe sont sur le terrain au football ?',
+        reponses:['9', '10', '11', '12'],
+        bonne:2,
+        verdict:'Onze !',
+        explication:'Dix joueurs de champ et un gardien. Le douzième, c\'est le public.' },
+
+      { manche:6, type:'choix', emoji:'🏉', secondes:20,
+        enonce:'Combien de points rapporte un essai au rugby à XV ?',
+        reponses:['3', '5', '6', '7'],
+        bonne:1,
+        verdict:'Cinq points !',
+        explication:'Et la transformation peut en ajouter deux de plus.' },
+
+      { manche:6, type:'choix', emoji:'🚴', secondes:20,
+        enonce:'De quelle couleur est le maillot du leader du Tour de France ?',
+        reponses:['Vert', 'Jaune', 'Rouge', 'À pois'],
+        bonne:1,
+        verdict:'Jaune !',
+        explication:'Le vert récompense le meilleur sprinteur, et le maillot à pois le meilleur grimpeur.' },
+
+      { manche:6, type:'choix', emoji:'⭕', secondes:20,
+        enonce:'Combien d\'anneaux compte le drapeau olympique ?',
+        reponses:['4', '5', '6', '7'],
+        bonne:1,
+        verdict:'Cinq !',
+        explication:'Ils représentent l\'union des continents. Paris a accueilli les Jeux en 2024.' },
+
+      { manche:6, type:'choix', emoji:'🏀', secondes:20,
+        enonce:'Au basket, combien vaut un panier marqué loin derrière la ligne en arc de cercle ?',
+        reponses:['1 point', '2 points', '3 points', '4 points'],
+        bonne:2,
+        verdict:'Trois points !',
+        explication:'Plus on tire de loin, plus ça rapporte. Comme pour répondre vite à ce quiz.' },
+
+      { manche:6, type:'choix', emoji:'♞', secondes:20,
+        enonce:'Aux échecs, quelle pièce se déplace en forme de L ?',
+        reponses:['Le fou', 'La tour', 'Le cavalier', 'La reine'],
+        bonne:2,
+        verdict:'Le cavalier !',
+        explication:'C\'est la seule pièce qui peut sauter par-dessus les autres.' },
+
+      { manche:6, type:'choix', emoji:'🌊', secondes:20,
+        enonce:'Quel sport a rendu célèbre la vague de Saint-Leu ?',
+        reponses:['La voile', 'Le surf', 'La plongée', 'Le kayak'],
+        bonne:1,
+        verdict:'Le surf !',
+        explication:'Sa gauche est réputée bien au-delà de l\'île et a accueilli des compétitions internationales.' },
+
+      { manche:6, type:'choix', emoji:'🎾', secondes:20,
+        enonce:'Au tennis, comment dit-on quand le score est de zéro ?',
+        reponses:['Rien', 'Zéro pointé', 'Love', 'Vide'],
+        bonne:2,
+        verdict:'« Love » !',
+        explication:'Le mot vient de l\'anglais. Perdre avec amour, c\'est toujours ça.' }
     ],
 
     /* L'écran de fin projeté après le podium */
@@ -234,11 +530,12 @@
   ,
   /* ---- Ses manches ----------------------------------------------------- */
   {
-    1: { titre: 'Incroyable mais vrai ?', sous: 'Six affirmations étonnantes.<br>Vrai… ou faux ?' },
+    1: { titre: 'Incroyable mais vrai ?', sous: 'Dix affirmations étonnantes.<br>Vrai… ou faux ?' },
     2: { titre: 'La Réunion lé la !',      sous: 'Êtes-vous vraiment incollables sur notre île ?' },
     3: { titre: 'Noël autour du monde',    sous: 'Les traditions les plus surprenantes de la planète.' },
     4: { titre: 'Le bureau en folie',      sous: 'La vie de bureau… version humour.' },
-    5: { titre: 'Qui suis-je ?',           sous: 'Trois indices pour deviner.<br>Plus vous trouvez tôt, plus ça rapporte.' }
+    5: { titre: 'Qui suis-je ?',           sous: 'Trois indices pour deviner.<br>Plus vous trouvez tôt, plus ça rapporte.' },
+    6: { titre: 'Sports et loisirs',       sous: 'La dernière ligne droite avant le podium !' }
   }
 
   );
